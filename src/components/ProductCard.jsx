@@ -1,8 +1,10 @@
-export default function ProductCard({ product, onSelect }) {
+import { Link } from 'react-router-dom';
+
+export default function ProductCard({ product }) {
   return (
-    <div
-      onClick={() => onSelect(product)}
-      className="cursor-pointer overflow-hidden rounded-lg border bg-white shadow-sm transition hover:shadow-md"
+    <Link
+      to={`/items/${product.id}`}
+      className="block overflow-hidden rounded-lg border bg-white shadow-sm transition hover:shadow-md"
     >
       <img
         src={product.thumbnail}
@@ -18,6 +20,6 @@ export default function ProductCard({ product, onSelect }) {
         </h2>
         <p className="mt-2 font-bold text-gray-900">${product.price}</p>
       </div>
-    </div>
+    </Link>
   );
 }
